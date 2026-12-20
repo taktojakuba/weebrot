@@ -44,8 +44,8 @@ int escape(float real,float imag)
 int main(int argc, char *argv[]){
     generate gen;
     // colors
-    rgb bg{11,14,20};
-    std::vector<rgb> fg ={{240,113,120},{255,180,84},{210,166,255}};
+    rgb bg{20,20,20};
+    std::vector<rgb> fg ={{235,235,235},{160,160,160},{90,90,90}};
     // image size
     size size{1920,1080};
     std::vector<rgb> img((size.width*size.height),bg);
@@ -70,7 +70,9 @@ int main(int argc, char *argv[]){
             else img[idx]=fg[n%fg.size()];
         }
     }
-
-    stbi_write_png("output.png",size.width, size.height,3,img.data(),sizeof(rgb)*size.width);
+    std::string name;
+    if(argc>1) name = argv[1];
+    else name = "output.png";
+    stbi_write_png(name.c_str(),size.width, size.height,3,img.data(),sizeof(rgb)*size.width);
     return 0;
 }
